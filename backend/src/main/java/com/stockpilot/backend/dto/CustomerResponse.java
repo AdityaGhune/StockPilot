@@ -1,4 +1,12 @@
 package com.stockpilot.backend.dto;
 
-public class CustomerResponse {
-}
+public record CustomerResponse(
+        Long id,
+        String name,
+        String email,
+        String phone,
+        String address,
+        boolean active
+
+){}
+
