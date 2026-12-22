@@ -1,8 +1,8 @@
 package com.stockpilot.backend.service;
 
-import com.stockpilot.backend.dto.ProductRequest;
-import com.stockpilot.backend.dto.ProductResponse;
-import com.stockpilot.backend.dto.ProductUpdateRequest;
+import com.stockpilot.backend.dto.product.ProductRequest;
+import com.stockpilot.backend.dto.product.ProductResponse;
+import com.stockpilot.backend.dto.product.ProductUpdateRequest;
 import com.stockpilot.backend.entity.Category;
 import com.stockpilot.backend.entity.Product;
 import com.stockpilot.backend.exception.CategoryNotFoundException;
@@ -16,7 +16,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 @Service
 @Transactional

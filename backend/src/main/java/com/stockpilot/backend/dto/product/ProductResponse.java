@@ -1,5 +1,5 @@
 
-package com.stockpilot.backend.dto;
+package com.stockpilot.backend.dto.product;
 
 import java.math.BigDecimal;
 

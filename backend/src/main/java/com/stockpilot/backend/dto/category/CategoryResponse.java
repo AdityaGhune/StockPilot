@@ -1,4 +1,4 @@
-package com.stockpilot.backend.dto;
+package com.stockpilot.backend.dto.category;
 
 public record CategoryResponse( Long id,
                                 String name,

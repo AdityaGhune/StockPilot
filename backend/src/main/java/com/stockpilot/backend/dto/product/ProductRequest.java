@@ -1,4 +1,4 @@
-package com.stockpilot.backend.dto;
+package com.stockpilot.backend.dto.product;
 
 import jakarta.validation.constraints.*;
 

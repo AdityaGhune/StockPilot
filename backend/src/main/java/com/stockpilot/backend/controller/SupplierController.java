@@ -1,8 +1,8 @@
 package com.stockpilot.backend.controller;
 
-import com.stockpilot.backend.dto.SupplierRequest;
-import com.stockpilot.backend.dto.SupplierResponse;
-import com.stockpilot.backend.dto.SupplierUpdateRequest;
+import com.stockpilot.backend.dto.supplier.SupplierRequest;
+import com.stockpilot.backend.dto.supplier.SupplierResponse;
+import com.stockpilot.backend.dto.supplier.SupplierUpdateRequest;
 import com.stockpilot.backend.service.SupplierService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

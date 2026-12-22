@@ -1,5 +1,5 @@
 
-package com.stockpilot.backend.dto;
+package com.stockpilot.backend.dto.supplier;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

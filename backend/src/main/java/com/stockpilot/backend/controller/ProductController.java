@@ -1,8 +1,8 @@
 package com.stockpilot.backend.controller;
 
-import com.stockpilot.backend.dto.ProductRequest;
-import com.stockpilot.backend.dto.ProductResponse;
-import com.stockpilot.backend.dto.ProductUpdateRequest;
+import com.stockpilot.backend.dto.product.ProductRequest;
+import com.stockpilot.backend.dto.product.ProductResponse;
+import com.stockpilot.backend.dto.product.ProductUpdateRequest;
 import com.stockpilot.backend.service.ProductService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -14,7 +14,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/products")

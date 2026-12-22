@@ -1,9 +1,8 @@
 package com.stockpilot.backend.service;
 
-import com.stockpilot.backend.dto.SupplierRequest;
-import com.stockpilot.backend.dto.SupplierResponse;
-import com.stockpilot.backend.dto.SupplierUpdateRequest;
-import org.springframework.stereotype.Service;
+import com.stockpilot.backend.dto.supplier.SupplierRequest;
+import com.stockpilot.backend.dto.supplier.SupplierResponse;
+import com.stockpilot.backend.dto.supplier.SupplierUpdateRequest;
 
 import java.util.List;
 

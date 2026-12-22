@@ -1,15 +1,12 @@
+package com.stockpilot.backend.dto.customer;
 
-package com.stockpilot.backend.dto;
-
-public record SupplierResponse(
-
+public record CustomerResponse(
         Long id,
         String name,
-        String contactPerson,
         String email,
         String phone,
         String address,
         boolean active
 
-) {
-}
+){}
+

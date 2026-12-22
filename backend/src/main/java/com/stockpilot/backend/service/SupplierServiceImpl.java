@@ -1,8 +1,8 @@
 package com.stockpilot.backend.service;
 
-import com.stockpilot.backend.dto.SupplierRequest;
-import com.stockpilot.backend.dto.SupplierResponse;
-import com.stockpilot.backend.dto.SupplierUpdateRequest;
+import com.stockpilot.backend.dto.supplier.SupplierRequest;
+import com.stockpilot.backend.dto.supplier.SupplierResponse;
+import com.stockpilot.backend.dto.supplier.SupplierUpdateRequest;
 import com.stockpilot.backend.entity.Supplier;
 import com.stockpilot.backend.exception.SupplierNotFoundException;
 import com.stockpilot.backend.repository.SupplierRepository;

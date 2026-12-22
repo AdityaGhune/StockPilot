@@ -1,4 +1,4 @@
-package com.stockpilot.backend.dto;
+package com.stockpilot.backend.dto.category;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

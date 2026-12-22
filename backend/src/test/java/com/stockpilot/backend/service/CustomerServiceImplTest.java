@@ -1,8 +1,8 @@
 package com.stockpilot.backend.service;
 
-import com.stockpilot.backend.dto.CustomerRequest;
-import com.stockpilot.backend.dto.CustomerResponse;
-import com.stockpilot.backend.dto.CustomerUpdateRequest;
+import com.stockpilot.backend.dto.customer.CustomerRequest;
+import com.stockpilot.backend.dto.customer.CustomerResponse;
+import com.stockpilot.backend.dto.customer.CustomerUpdateRequest;
 import com.stockpilot.backend.entity.Customer;
 import com.stockpilot.backend.exception.CustomerNotFoundException;
 import com.stockpilot.backend.repository.CustomerRepository;

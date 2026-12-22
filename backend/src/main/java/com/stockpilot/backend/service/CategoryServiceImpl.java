@@ -1,8 +1,8 @@
 package com.stockpilot.backend.service;
 
-import com.stockpilot.backend.dto.CategoryRequest;
-import com.stockpilot.backend.dto.CategoryResponse;
-import com.stockpilot.backend.dto.CategoryUpdateRequest;
+import com.stockpilot.backend.dto.category.CategoryRequest;
+import com.stockpilot.backend.dto.category.CategoryResponse;
+import com.stockpilot.backend.dto.category.CategoryUpdateRequest;
 import com.stockpilot.backend.entity.Category;
 import com.stockpilot.backend.exception.CategoryInUseException;
 import com.stockpilot.backend.exception.CategoryNotFoundException;

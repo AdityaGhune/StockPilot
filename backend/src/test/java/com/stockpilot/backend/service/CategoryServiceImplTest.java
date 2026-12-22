@@ -1,9 +1,9 @@
 package com.stockpilot.backend.service;
 
 
-import com.stockpilot.backend.dto.CategoryRequest;
-import com.stockpilot.backend.dto.CategoryResponse;
-import com.stockpilot.backend.dto.CategoryUpdateRequest;
+import com.stockpilot.backend.dto.category.CategoryRequest;
+import com.stockpilot.backend.dto.category.CategoryResponse;
+import com.stockpilot.backend.dto.category.CategoryUpdateRequest;
 import com.stockpilot.backend.entity.Category;
 import com.stockpilot.backend.exception.CategoryInUseException;
 import com.stockpilot.backend.exception.DuplicateCategoryException;
@@ -15,7 +15,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import javax.swing.text.html.Option;
 import java.util.List;
 import java.util.Optional;
 
