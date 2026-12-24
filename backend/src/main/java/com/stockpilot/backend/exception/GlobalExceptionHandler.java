@@ -98,4 +98,22 @@ public class GlobalExceptionHandler {
                 .body(exception.getMessage());
     }
 
+    @ExceptionHandler(PurchaseOrderNotFoundException.class)
+    public ResponseEntity<String> handlePurchaseOrderNotFound(
+            PurchaseOrderNotFoundException exception
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(exception.getMessage());
+    }
+
+    @ExceptionHandler(InvalidPurchaseOrderException.class)
+    public ResponseEntity<String> handleInvalidPurchaseOrder(
+            InvalidPurchaseOrderException exception
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(exception.getMessage());
+    }
+
 }
