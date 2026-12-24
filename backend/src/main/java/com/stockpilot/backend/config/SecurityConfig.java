@@ -64,6 +64,9 @@ public class SecurityConfig {
 
                         .requestMatchers("/api/purchase-orders/**").hasRole("ADMIN")
 
+                        .requestMatchers("/api/sales-orders/**")
+                        .hasAnyRole("ADMIN", "STAFF")
+
                         .anyRequest().authenticated()
                 )
 
