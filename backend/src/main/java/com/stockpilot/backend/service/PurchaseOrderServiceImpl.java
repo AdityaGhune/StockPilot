@@ -9,10 +9,7 @@ import com.stockpilot.backend.exception.InvalidPurchaseOrderException;
 import com.stockpilot.backend.exception.ProductNotFoundException;
 import com.stockpilot.backend.exception.PurchaseOrderNotFoundException;
 import com.stockpilot.backend.exception.SupplierNotFoundException;
-import com.stockpilot.backend.repository.ProductRepository;
-import com.stockpilot.backend.repository.PurchaseOrderRepository;
-import com.stockpilot.backend.repository.SupplierRepository;
-import com.stockpilot.backend.repository.UserRepository;
+import com.stockpilot.backend.repository.*;
 import jakarta.transaction.Transactional;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
@@ -32,12 +29,14 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService{
     private final SupplierRepository supplierRepository;
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
+    private final StockMovementRepository stockMovementRepository;
 
-    public PurchaseOrderServiceImpl(PurchaseOrderRepository purchaseOrderRepository, SupplierRepository supplierRepository, ProductRepository productRepository, UserRepository userRepository) {
+    public PurchaseOrderServiceImpl(PurchaseOrderRepository purchaseOrderRepository, SupplierRepository supplierRepository, ProductRepository productRepository, UserRepository userRepository, StockMovementRepository stockMovementRepository) {
         this.purchaseOrderRepository = purchaseOrderRepository;
         this.supplierRepository = supplierRepository;
         this.productRepository = productRepository;
         this.userRepository = userRepository;
+        this.stockMovementRepository = stockMovementRepository;
     }
 
     private PurchaseOrderResponse mapToResponse(PurchaseOrder purchaseOrder){
@@ -177,13 +176,31 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService{
        }
 
        for(PurchaseOrderItem item : purchaseOrder.getItems()){
-           Product product = item.getProduct();
+           Product product = productRepository.findByIdForUpdate(item.getProduct().getId())
+                   .orElseThrow(() -> new ProductNotFoundException(
+                           "Product not found"
+                   ));
 
-           int updatedStock = product.getQuantityInStock() + item.getQuantity();
+           int previousStock = product.getQuantityInStock();
+
+           int updatedStock = previousStock + item.getQuantity();
 
            product.setQuantityInStock(updatedStock);
 
            productRepository.save(product);
+
+           StockMovement movement = new StockMovement(
+                   product,
+                   StockMovementType.IN,
+                   item.getQuantity(),
+                   "PURCHASE_ORDER",
+                   purchaseOrder.getId(),
+                   purchaseOrder.getCreatedBy(),
+                   LocalDateTime.now(),
+                   "Stock received from purchase order"
+           );
+
+           stockMovementRepository.save(movement);
        }
 
        purchaseOrder.setStatus(PurchaseOrderStatus.RECEIVED);

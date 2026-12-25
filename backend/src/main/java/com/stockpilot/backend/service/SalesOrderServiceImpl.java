@@ -9,10 +9,7 @@ import com.stockpilot.backend.exception.CustomerNotFoundException;
 import com.stockpilot.backend.exception.InvalidSalesOrderException;
 import com.stockpilot.backend.exception.ProductNotFoundException;
 import com.stockpilot.backend.exception.SalesOrderNotFoundException;
-import com.stockpilot.backend.repository.CustomerRepository;
-import com.stockpilot.backend.repository.ProductRepository;
-import com.stockpilot.backend.repository.SalesOrderRespository;
-import com.stockpilot.backend.repository.UserRepository;
+import com.stockpilot.backend.repository.*;
 import jakarta.transaction.Transactional;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
@@ -32,12 +29,14 @@ public class SalesOrderServiceImpl implements SalesOrderService{
     private final CustomerRepository customerRepository;
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
+    private final StockMovementRepository stockMovementRepository;
 
-    public SalesOrderServiceImpl(SalesOrderRespository salesOrderRespository, CustomerRepository customerRepository, ProductRepository productRepository, UserRepository userRepository) {
+    public SalesOrderServiceImpl(SalesOrderRespository salesOrderRespository, CustomerRepository customerRepository, ProductRepository productRepository, UserRepository userRepository, StockMovementRepository stockMovementRepository) {
         this.salesOrderRespository = salesOrderRespository;
         this.customerRepository = customerRepository;
         this.productRepository = productRepository;
         this.userRepository = userRepository;
+        this.stockMovementRepository = stockMovementRepository;
     }
 
     public SalesOrderResponse mapToResponse(SalesOrder salesOrder){
@@ -212,6 +211,19 @@ public class SalesOrderServiceImpl implements SalesOrderService{
             product.setQuantityInStock(product.getQuantityInStock()- item.getQuantity());
 
             productRepository.save(product);
+
+            StockMovement movement = new StockMovement(
+                    product,
+                    StockMovementType.OUT,
+                    item.getQuantity(),
+                    "SALES_ORDER",
+                    salesOrder.getId(),
+                    salesOrder.getCreatedBy(),
+                    LocalDateTime.now(),
+                    "Stock deducted from sales order"
+            );
+
+            stockMovementRepository.save(movement);
         }
 
         salesOrder.setStatus(SalesOrderStatus.COMPLETED);
@@ -219,6 +231,7 @@ public class SalesOrderServiceImpl implements SalesOrderService{
         SalesOrder savedOrder = salesOrderRespository.save(salesOrder);
 
         return mapToResponse(savedOrder);
+
     }
 
     @Override

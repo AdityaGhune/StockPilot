@@ -55,4 +55,12 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     @Query("SELECT p FROM Product p WHERE p.id = :id")
     Optional<Product> findByIdForUpdate(@Param("id") Long id);
 
+    @Query("""
+       SELECT p FROM Product p
+       WHERE p.active = true
+       AND p.quantityInStock <= p.reorderLevel
+       ORDER BY p.quantityInStock ASC
+       """)
+    List<Product> findLowStockProducts();
+
 }
