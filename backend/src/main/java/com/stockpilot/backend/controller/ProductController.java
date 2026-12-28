@@ -34,18 +34,30 @@ public class ProductController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
+
     @GetMapping
     public ResponseEntity<Page<ProductResponse>> getAllProducts(
+            @RequestParam(required = false) String search,
+            @RequestParam(required = false) Long categoryId,
+            @RequestParam(required = false) BigDecimal minPrice,
+            @RequestParam(required = false) BigDecimal maxPrice,
             @PageableDefault(
                     size = 10,
                     sort = "name",
                     direction = Sort.Direction.ASC
-            ) Pageable pageable) {
-
+            ) Pageable pageable
+    ) {
         return ResponseEntity.ok(
-                productService.getAllProducts(pageable)
+                productService.searchAndFilterProducts(
+                        search,
+                        categoryId,
+                        minPrice,
+                        maxPrice,
+                        pageable
+                )
         );
     }
+
 
     @GetMapping("/{id}")
     public ResponseEntity<ProductResponse> getProductById(@PathVariable Long id){
