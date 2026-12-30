@@ -8,6 +8,11 @@ import Dashboard from "./pages/Dashboard";
 import Products from "./pages/Products";
 import Categories from "./pages/Categories.jsx";
 import Suppliers from "./pages/Suppliers.jsx";
+import Customers from "./pages/Customers.jsx";
+import PurchaseOrders from "./pages/PurchaseOrders.jsx";
+import SalesOrders from "./pages/SalesOrders.jsx";
+import Inventory from "./pages/Inventory";
+import StockMovements from "./pages/StockMovements.jsx";
 
 function AppRoutes() {
     const { isAuthenticated } = useAuth();
@@ -29,11 +34,11 @@ function AppRoutes() {
                     <Route path="/products" element={<Products />} />
                     <Route path="/categories" element={<Categories/>} />
                     <Route path="/suppliers" element={<Suppliers/>} />
-                    <Route path="/customers" element={<h1 className="text-white">Customers</h1>} />
-                    <Route path="/purchase-orders" element={<h1 className="text-white">Purchase Orders</h1>} />
-                    <Route path="/sales-orders" element={<h1 className="text-white">Sales Orders</h1>} />
-                    <Route path="/inventory" element={<h1 className="text-white">Inventory</h1>} />
-                    <Route path="/stock-movements" element={<h1 className="text-white">Stock Movements</h1>} />
+                    <Route path="/customers" element={<Customers/>} />
+                    <Route path="/purchase-orders" element={<PurchaseOrders/>} />
+                    <Route path="/sales-orders" element={<SalesOrders/>} />
+                    <Route path="inventory" element={<Inventory />} />
+                    <Route path="stock-movements" element={<StockMovements />} />
                 </Route>
             </Route>
 
