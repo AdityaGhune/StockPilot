@@ -98,6 +98,17 @@ The system automatically updates inventory when purchase orders are received or 
                   MySQL
 ```
 
+## Screenshots
+
+### Dashboard
+![Dashboard](docs/screenshots/Dashboard.png)
+
+### Inventory
+![Inventory](docs/screenshots/Inventory.png)
+
+### Login
+![Login](docs/screenshots/Login.png)
+
 The application uses a layered backend architecture:
 
 - **Controller Layer:** Handles HTTP requests and responses.
