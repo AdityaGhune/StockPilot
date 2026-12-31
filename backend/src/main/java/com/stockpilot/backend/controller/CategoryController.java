@@ -1,6 +1,7 @@
 package com.stockpilot.backend.controller;
 
 
+
 import com.stockpilot.backend.dto.category.CategoryRequest;
 import com.stockpilot.backend.dto.category.CategoryResponse;
 import com.stockpilot.backend.dto.category.CategoryUpdateRequest;
@@ -10,7 +11,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/api/categories")
 public class CategoryController {

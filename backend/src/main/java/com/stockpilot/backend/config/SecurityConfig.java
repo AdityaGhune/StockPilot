@@ -5,6 +5,7 @@ import com.stockpilot.backend.security.JwtAuthenticationFilter;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -14,6 +15,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
 import java.util.List;
 
 @Configuration
@@ -43,11 +45,19 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
+                        // Public authentication endpoints
                         .requestMatchers("/api/auth/**").permitAll()
+
+                        // Public Swagger documentation endpoints
+                        .requestMatchers(
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/v3/api-docs/**"
+                        ).permitAll()
 
                         // Product permissions
                         .requestMatchers(
-                                org.springframework.http.HttpMethod.GET,
+                                HttpMethod.GET,
                                 "/api/products/**"
                         ).hasAnyRole("ADMIN", "STAFF")
 
@@ -55,7 +65,7 @@ public class SecurityConfig {
 
                         // Category permissions
                         .requestMatchers(
-                                org.springframework.http.HttpMethod.GET,
+                                HttpMethod.GET,
                                 "/api/categories/**"
                         ).hasAnyRole("ADMIN", "STAFF")
 
@@ -68,17 +78,23 @@ public class SecurityConfig {
                         .requestMatchers("/api/customers/**")
                         .hasAnyRole("ADMIN", "STAFF")
 
-                        .requestMatchers("/api/purchase-orders/**").hasRole("ADMIN")
+                        // Purchase orders
+                        .requestMatchers("/api/purchase-orders/**")
+                        .hasRole("ADMIN")
 
+                        // Sales orders
                         .requestMatchers("/api/sales-orders/**")
                         .hasAnyRole("ADMIN", "STAFF")
 
+                        // Stock movements
                         .requestMatchers("/api/stock-movements/**")
                         .hasAnyRole("ADMIN", "STAFF")
 
+                        // Inventory
                         .requestMatchers("/api/inventory/**")
                         .hasAnyRole("ADMIN", "STAFF")
 
+                        // Everything else requires authentication
                         .anyRequest().authenticated()
                 )
 

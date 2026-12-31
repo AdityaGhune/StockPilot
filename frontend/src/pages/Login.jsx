@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Package, Lock, Mail } from "lucide-react";
 import toast from "react-hot-toast";
 import { useAuth } from "../context/AuthContext";
+import { Link } from "react-router-dom";
 
 function Login() {
     const [email, setEmail] = useState("");
@@ -118,9 +119,19 @@ function Login() {
                 <p className="text-center text-xs text-slate-500 mt-8">
                     StockPilot Inventory Management System
                 </p>
+                <p className="text-center text-sm text-slate-400 mt-6">
+                    Don't have an account?{" "}
+                    <Link
+                        to="/register"
+                        className="text-blue-400 hover:text-blue-300 font-medium"
+                    >
+                        Create account
+                    </Link>
+                </p>
 
             </div>
         </div>
+
     );
 }
 

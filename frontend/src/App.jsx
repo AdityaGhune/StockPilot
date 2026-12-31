@@ -13,6 +13,7 @@ import PurchaseOrders from "./pages/PurchaseOrders.jsx";
 import SalesOrders from "./pages/SalesOrders.jsx";
 import Inventory from "./pages/Inventory";
 import StockMovements from "./pages/StockMovements.jsx";
+import Register from "./pages/Register.jsx";
 
 function AppRoutes() {
     const { isAuthenticated } = useAuth();
@@ -25,6 +26,14 @@ function AppRoutes() {
                     isAuthenticated
                         ? <Navigate to="/dashboard" replace />
                         : <Login />
+                }
+            />
+            <Route
+                path="/register"
+                element={
+                    isAuthenticated
+                        ? <Navigate to="/dashboard" replace />
+                        : <Register />
                 }
             />
 
